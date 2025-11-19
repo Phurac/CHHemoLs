@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Lâm Sàng: Chuyển Hóa Hemoglobin & Vàng Da (50 Câu)</title>
+    <style>
+        /* CSS được giữ nguyên từ các phiên bản trước */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            padding: 20px;
+            color: #333;
+        }
+        .quiz-container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        h1 {
+            text-align: center;
+            color: #1a73e8; /* Màu xanh dương cho tiêu đề Lâm sàng */
+            border-bottom: 3px double #e0e0e0;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        #question-counter {
+            text-align: center;
+            font-size: 1.5em;
+            color: #008080;
+            font-weight: bold;
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 2px dashed #008080;
+            border-radius: 8px;
+            background-color: #e6ffed;
+        }
+        .question-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #c0c0c0;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+        .question-text {
+            font-size: 1.15em;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #004d40;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            background-color: #fff;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            font-size: 1em;
+        }
+        .option-label:hover {
+            background-color: #e3f2fd;
+            border-color: #1a73e8;
+        }
+        .option-label input[type="radio"] {
+            margin-right: 15px;
+            cursor: pointer;
+            transform: scale(1.2);
+        }
+        .option-label.selected {
+            border-color: #1a73e8;
+            background-color: #e8f5e9;
+            box-shadow: 0 0 5px rgba(26, 115, 232, 0.5);
+            font-weight: bold;
+        }
+        .option-label.correct {
+            background-color: #d4edda !important;
+            border-color: #155724 !important;
+            color: #155724;
+            font-weight: bold;
+        }
+        .option-label.incorrect-user-choice {
+            background-color: #f8d7da !important;
+            border-color: #721c24 !important;
+            color: #721c24;
+            font-weight: bold;
+            background-image: linear-gradient(
+                -45deg,
+                #f8d7da 12.5%,
+                #f5c6cb 12.5%,
+                #f5c6cb 25%,
+                #f8d7da 25%,
+                #f8d7da 37.5%,
+                #f5c6cb 37.5%,
+                #f5c6cb 50%,
+                #f8d7da 50%,
+                #f8d7da 62.5%,
+                #f5c6cb 62.5%,
+                #f5c6cb 75%,
+                #f8d7da 75%,
+                #f8d7da 87.5%,
+                #f5c6cb 87.5%,
+                #f5c6cb 100%
+            );
+            background-size: 20px 20px;
+        }
+        .rationale {
+            margin-top: 15px;
+            padding: 15px;
+            border-left: 5px solid #1a73e8;
+            background-color: #e8eaf6;
+            border-radius: 6px;
+            font-style: italic;
+            display: none;
+            color: #1565c0;
+        }
+        #submit-area {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 2px dashed #1a73e8;
+        }
+        #submit-btn {
+            padding: 15px 35px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.3em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        #submit-btn:hover {
+            background-color: #4285f4;
+        }
+        #results-screen {
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 30px;
+            border-top: 3px solid #1a73e8;
+            display: none;
+        }
+        #results-screen h2 {
+            color: #1a73e8;
+            margin-bottom: 30px;
+        }
+        #final-score {
+            margin: 20px 0;
+            line-height: 1.8;
+            font-size: 1.5em;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .score-box {
+            padding: 20px 30px;
+            border: 3px solid #008080;
+            border-radius: 12px;
+            background-color: #e0f2f1;
+        }
+        .score-box-green {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+        .score-value {
+            font-size: 2.8em;
+            font-weight: bold;
+            display: block;
+            color: #008080;
+        }
+        .score-value.green {
+            color: #28a745;
+        }
+        .nav-button {
+            padding: 10px 25px;
+            background-color: #008080;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .nav-button:hover {
+            background-color: #009999;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>👨‍⚕️ BÀI TẬP LÂM SÀNG: CHUYỂN HÓA HEMOGLOBIN & VÀNG DA 🔬</h1>
+    
+    <div id="question-counter"></div>
+
+    <p style="text-align: center; font-style: italic; color: #6c757d;">(Đảm bảo click vào nút radio để chọn đáp án)</p>
+    
+    <div id="quiz-form">
+        </div>
+    
+    <div id="submit-area">
+        <button id="submit-btn" onclick="submitQuiz()">Nộp Bài & Xem Kết Quả</button>
+    </div>
+    
+    <div id="results-screen">
+        <h2>🎉 KẾT QUẢ ĐÁNH GIÁ 🎉</h2>
+        <div id="final-score"></div>
+        <button id="restart-btn" class="nav-button" onclick="location.reload()">Làm Lại</button>
+    </div>
+</div>
+
+<script>
+    // Dữ liệu 50 câu hỏi LÂM SÀNG (Đã loại bỏ ^ và _ và thay bằng Unicode)
+    const quizData = {
+        "questions": [
+            // --- PHẦN 1: VÀNG DA TRƯỚC GAN (TAN MÁU) - 15 CÂU LÂM SÀNG ---
+            {
+                "questionNumber": 1,
+                "question": "Bệnh nhân nam, 25 tuổi, nhập viện vì mệt mỏi, vàng da nhẹ, tiền sử truyền máu nhiều lần. Xét nghiệm: Hemoglobin (Hb) 70 g/L, Bilirubin toàn phần (BTTP) 4.5 mg/dL, Bilirubin trực tiếp (BTTT) 0.4 mg/dL. Haptoglobin giảm mạnh. Chẩn đoán sơ bộ dựa trên dữ liệu hóa sinh là:",
+                "answerOptions": [
+                    {"text": "Vàng da do tắc mật ngoại gan.", "isCorrect": false, "rationale": "BTTT thấp, loại trừ tắc mật."},
+                    {"text": "Vàng da do viêm gan cấp.", "isCorrect": false, "rationale": "Viêm gan cấp phải tăng BTTT và AST/ALT cao."},
+                    {"text": "Vàng da trước gan do Tan máu mạn tính (ví dụ: Thalassemia).", "isCorrect": true, "rationale": "BTTP tăng chủ yếu Bilirubin tự do (BTTP - BTTT = 4.1 mg/dL), Hb thấp và Haptoglobin giảm mạnh là dấu hiệu kinh điển của tan máu mạn tính."},
+                    {"text": "Hội chứng Crigler-Najjar Type II.", "isCorrect": false, "rationale": "BTTP không quá cao và có tiền sử bệnh lý huyết học (truyền máu nhiều lần) gợi ý tan máu hơn."},
+                ]
+            },
+            {
+                "questionNumber": 2,
+                "question": "Một trẻ sơ sinh bị vàng da ngày thứ 3 sau sinh. Xét nghiệm cho thấy BTTP 18 mg/dL (chủ yếu là Bilirubin tự do). Yếu tố nguy cơ chính gây độc thần kinh (Vàng da nhân) ở trẻ này là gì?",
+                "answerOptions": [
+                    {"text": "Nồng độ Bilirubin liên hợp tăng cao.", "isCorrect": false, "rationale": "Bilirubin liên hợp không qua hàng rào máu não."},
+                    {"text": "Sự thiếu hụt Protein vận chuyển Bilirubin (Albumin).", "isCorrect": true, "rationale": "Khi Albumin máu thấp, Bilirubin tự do không liên kết tăng cao, dễ dàng vượt qua hàng rào máu não."},
+                    {"text": "Mức độ ALP tăng cao.", "isCorrect": false, "rationale": "ALP liên quan đến ứ mật."},
+                    {"text": "Tăng Urobilinogen niệu.", "isCorrect": false, "rationale": "Không liên quan đến độc thần kinh sơ sinh."},
+                ]
+            },
+            {
+                "questionNumber": 3,
+                "question": "Trong trường hợp bệnh nhân tan máu nội mạch cấp (ví dụ: phản ứng truyền máu), ngoài Bilirubin tự do tăng, nước tiểu có thể xuất hiện Hemoglobin niệu (màu đỏ sẫm) vì:",
+                "answerOptions": [
+                    {"text": "Haptoglobin trong máu chưa bị bão hòa.", "isCorrect": false, "rationale": "Nếu Haptoglobin chưa bão hòa, nó sẽ bắt Hb."},
+                    {"text": "Chỉ có Bilirubin liên hợp đi qua thận.", "isCorrect": false, "rationale": "Không giải thích được Hemoglobin niệu."},
+                    {"text": "Lượng Hemoglobin tự do vượt quá khả năng gắn kết của Haptoglobin.", "isCorrect": true, "rationale": "Khi tan máu quá nhanh, Haptoglobin bị bão hòa, Hb tự do không được gắn sẽ đi qua màng lọc cầu thận."},
+                    {"text": "Tế bào gan bị tổn thương đồng thời.", "isCorrect": false, "rationale": "Không phải cơ chế chính gây Hemoglobin niệu."},
+                ]
+            },
+            {
+                "questionNumber": 4,
+                "question": "Bệnh nhân được chẩn đoán mắc Hội chứng Gilbert. Khi xét nghiệm, chỉ số nào sau đây có khả năng tăng lên so với bình thường?",
+                "answerOptions": [
+                    {"text": "Bilirubin liên hợp.", "isCorrect": false, "rationale": "Gilbert là rối loạn liên hợp Bilirubin tự do."},
+                    {"text": "Hoạt độ enzyme UDP-Glucuronyltransferase (UGT1A1).", "isCorrect": false, "rationale": "Hoạt độ enzyme này bị giảm."},
+                    {"text": "Bilirubin tự do.", "isCorrect": true, "rationale": "Giảm hoạt tính enzyme liên hợp làm Bilirubin tự do (gián tiếp) tăng nhẹ."},
+                    {"text": "Nồng độ Acid Mật trong máu.", "isCorrect": false, "rationale": "Acid mật tăng trong tắc mật."},
+                ]
+            },
+            {
+                "questionNumber": 5,
+                "question": "Xét nghiệm tổng phân tích nước tiểu của bệnh nhân Tan máu cho kết quả: Bilirubin niệu (-); Urobilinogen niệu (++). Kết quả này cho thấy chức năng nào của gan đang hoạt động tốt?",
+                "answerOptions": [
+                    {"text": "Chức năng thải Acid Mật.", "isCorrect": false, "rationale": "Không liên quan trực tiếp."},
+                    {"text": "Chức năng Tổng hợp Bilirubin tự do.", "isCorrect": false, "rationale": "Bilirubin tự do được tạo ra từ thoái hóa Hem."},
+                    {"text": "Chức năng Liên hợp Bilirubin.", "isCorrect": true, "rationale": "Bilirubin niệu (-) chứng tỏ gan đã liên hợp Bilirubin tự do thành BTTT để xuống ruột (tăng Urobilinogen). Nếu chức năng liên hợp kém thì Bilirubin tự do sẽ ứ lại và Urobilinogen không tăng."},
+                    {"text": "Chức năng Tổng hợp Albumin.", "isCorrect": false, "rationale": "Không liên quan trực tiếp."},
+                ]
+            },
+            {
+                "questionNumber": 6,
+                "question": "Một người bệnh Porphyrin cấp tính (tích tụ Porphyrin và tiền chất). Triệu chứng lâm sàng nào sau đây thường nổi bật hơn cả Vàng da?",
+                "answerOptions": [
+                    {"text": "Ngứa da dữ dội.", "isCorrect": false, "rationale": "Ngứa do Acid Mật."},
+                    {"text": "Phân bạc màu.", "isCorrect": false, "rationale": "Do Tắc Mật."},
+                    {"text": "Rối loạn Thần kinh - Tâm thần và Đau bụng.", "isCorrect": true, "rationale": "Các tiền chất Porphyrin (ALA, Porphobilinogen) gây độc thần kinh và đau bụng cấp tính (tham khảo Chuyển hóa Porphyrin)."},
+                    {"text": "Tăng cân không rõ nguyên nhân.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 7,
+                "question": "Trong bệnh Thalassemia β (giảm tổng hợp chuỗi Hemoglobin β), cơ chế gây Tan máu ngoại vi là do:",
+                "answerOptions": [
+                    {"text": "Tăng đột biến Bilirubin tự do.", "isCorrect": false, "rationale": "Đây là hậu quả."},
+                    {"text": "Sự kết tủa của các chuỗi α thừa trong Hồng cầu, gây tổn thương màng và ly giải tế bào.", "isCorrect": true, "rationale": "Mất cân bằng chuỗi Globin gây kết tủa các chuỗi thừa, dẫn đến tan máu ngoài tủy xương."},
+                    {"text": "Giảm hoạt tính enzyme Heme Oxygenase.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Thiếu Sắt trầm trọng.", "isCorrect": false, "rationale": "Thalassemia là bệnh về Globin, không phải thiếu Sắt."},
+                ]
+            },
+            {
+                "questionNumber": 8,
+                "question": "Bệnh nhân được chẩn đoán là Tan máu tự miễn. Ngoài vàng da, bác sĩ cần kiểm tra chỉ số nào sau đây để đánh giá mức độ nghiêm trọng của quá trình thoái hóa Hem?",
+                "answerOptions": [
+                    {"text": "Nồng độ Albumin máu.", "isCorrect": false, "rationale": "Chủ yếu phản ánh chức năng tổng hợp gan."},
+                    {"text": "Nồng độ Haptoglobin huyết thanh.", "isCorrect": true, "rationale": "Haptoglobin giảm là chỉ số nhạy nhất và đặc hiệu nhất cho tan máu (phản ánh lượng Hb tự do giải phóng)."},
+                    {"text": "Nồng độ GGT.", "isCorrect": false, "rationale": "Chỉ số ứ mật."},
+                    {"text": "Tốc độ lắng máu (ESR).", "isCorrect": false, "rationale": "Là chỉ số viêm."},
+                ]
+            },
+            {
+                "questionNumber": 9,
+                "question": "Trong trường hợp Vàng da sơ sinh quá mức do bất đồng nhóm máu Rh, bác sĩ thường chỉ định Thay máu (Exchange Transfusion). Mục đích chính của thủ thuật này là gì?",
+                "answerOptions": [
+                    {"text": "Giảm nồng độ Acid Mật tích tụ.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Giảm Bilirubin liên hợp để tránh tắc mật.", "isCorrect": false, "rationale": "Giảm Bilirubin tự do."},
+                    {"text": "Loại bỏ Bilirubin tự do và Kháng thể gây tan máu của mẹ.", "isCorrect": true, "rationale": "Thay máu giúp thanh thải Bilirubin tự do (độc) và loại bỏ Kháng thể (gây tan máu tiếp diễn)."},
+                    {"text": "Kích thích tổng hợp enzyme UDP-Glucuronyltransferase.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 10,
+                "question": "Tại sao ngộ độc Carbon Monoxide (CO) lại có thể gây thiếu O₂ nghiêm trọng mặc dù áp suất riêng phần của O₂ trong máu động mạch vẫn bình thường?",
+                "answerOptions": [
+                    {"text": "CO làm tăng tốc độ thoái hóa Hem.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "CO gắn vào Hemoglobin, tạo Carboxyhemoglobin, làm giảm khả năng vận chuyển O₂.", "isCorrect": true, "rationale": "CO tranh chấp vị trí gắn O₂ với ái lực cao hơn, làm mất chức năng vận chuyển O₂ của Hb."},
+                    {"text": "CO làm oxy hóa Fe²⁺ thành Fe³⁺.", "isCorrect": false, "rationale": "Đó là cơ chế của MetHb."},
+                    {"text": "CO gây tan máu hàng loạt.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 11,
+                "question": "Một người bệnh sau khi ăn đậu tằm (Fava bean) có biểu hiện tan máu cấp và vàng da. Kết quả xét nghiệm nào sau đây có khả năng được tìm thấy?",
+                "answerOptions": [
+                    {"text": "Thiếu enzyme G6PD.", "isCorrect": true, "rationale": "Đậu tằm là tác nhân gây stress oxy hóa điển hình ở người thiếu G6PD, dẫn đến tan máu cấp."},
+                    {"text": "Thiếu enzyme UDP-Glucuronyltransferase.", "isCorrect": false, "rationale": "Gây Hội chứng Gilbert."},
+                    {"text": "Dư thừa chuỗi Globin α.", "isCorrect": false, "rationale": "Gây Thalassemia."},
+                    {"text": "U đầu tụy chèn ép ống mật.", "isCorrect": false, "rationale": "Không liên quan đến ăn đậu."},
+                ]
+            },
+            {
+                "questionNumber": 12,
+                "question": "Trong trường hợp Tan máu ngoài mạch (Extravascular Hemolysis), Hemoglobin được thoái hóa trong các Đại thực bào (chủ yếu ở lách, gan). Sản phẩm nào sau đây được thải ra ngoài Đại thực bào để vận chuyển về gan?",
+                "answerOptions": [
+                    {"text": "Heme.", "isCorrect": false, "rationale": "Heme được chuyển thành Bilirubin trong đại thực bào."},
+                    {"text": "Bilirubin tự do.", "isCorrect": true, "rationale": "Hem bị thoái hóa thành Bilirubin tự do (không liên hợp) trong đại thực bào, sau đó gắn với Albumin để đến gan."},
+                    {"text": "Bilirubin liên hợp.", "isCorrect": false, "rationale": "Chỉ được tạo ra ở Gan."},
+                    {"text": "Stercobilinogen.", "isCorrect": false, "rationale": "Chỉ được tạo ra ở Ruột."},
+                ]
+            },
+            {
+                "questionNumber": 13,
+                "question": "Sự hình thành **Bilirubin tự do (gián tiếp)** tăng cao trong máu, nhưng **không xuất hiện trong nước tiểu** là do tính chất hóa học nào của nó?",
+                "answerOptions": [
+                    {"text": "Là một phân tử nhỏ.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Là một chất tan trong nước.", "isCorrect": false, "rationale": "Là chất kỵ nước."},
+                    {"text": "Là một chất kỵ nước và gắn chặt với Albumin, không qua được màng lọc cầu thận.", "isCorrect": true, "rationale": "Kích thước lớn của phức hợp Albumin-Bilirubin tự do ngăn cản sự lọc qua thận."},
+                    {"text": "Là một chất bị phân hủy bởi ánh sáng.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 14,
+                "question": "Bệnh nhân nam có Vàng da nhẹ, không có triệu chứng lâm sàng nào khác. Các chỉ số Bilirubin tự do thỉnh thoảng tăng cao, đặc biệt khi nhịn ăn. Xét nghiệm gan (AST/ALT) bình thường. Khả năng chẩn đoán nào sau đây là hợp lý nhất?",
+                "answerOptions": [
+                    {"text": "Viêm gan B mạn tính.", "isCorrect": false, "rationale": "Viêm gan B: AST/ALT tăng."},
+                    {"text": "Hội chứng Crigler-Najjar Type I.", "isCorrect": false, "rationale": "CN-I rất nặng, vàng da liên tục và nặng."},
+                    {"text": "Hội chứng Gilbert.", "isCorrect": true, "rationale": "Rối loạn lành tính, Bilirubin tự do tăng nhẹ, tăng khi stress/nhịn ăn, xét nghiệm gan bình thường."},
+                    {"text": "Tắc mật do sỏi.", "isCorrect": false, "rationale": "Tắc mật: Tăng Bilirubin liên hợp và ALP/GGT."},
+                ]
+            },
+            {
+                "questionNumber": 15,
+                "question": "Một trẻ sơ sinh có kết quả xét nghiệm cho thấy nồng độ Bilirubin tự do tăng rất cao và enzyme UDP-Glucuronyltransferase gần như thiếu hoàn toàn. Tiên lượng ca này là:",
+                "answerOptions": [
+                    {"text": "Hội chứng Gilbert, tiên lượng tốt.", "isCorrect": false, "rationale": "Gilbert: Giảm hoạt tính, không phải thiếu hoàn toàn."},
+                    {"text": "Hội chứng Crigler-Najjar Type I, cần can thiệp khẩn cấp (thay máu, ghép gan).", "isCorrect": true, "rationale": "CN-I là thiếu enzyme hoàn toàn, gây vàng da nhân, cần can thiệp mạnh."},
+                    {"text": "Hội chứng Dubin-Johnson, tiên lượng tốt.", "isCorrect": false, "rationale": "DJ: Tăng Bilirubin liên hợp."},
+                    {"text": "Tan máu sinh lý, sẽ tự khỏi.", "isCorrect": false, "rationale": "Không phải tan máu sinh lý."},
+                ]
+            },
+
+            // --- PHẦN 2: VÀNG DA TẠI GAN - 15 CÂU LÂM SÀNG ---
+            {
+                "questionNumber": 16,
+                "question": "Bệnh nhân nữ, 40 tuổi, có Vàng da, Mệt mỏi, Buồn nôn. Xét nghiệm: BTTP 8.0 mg/dL, BTTT 4.0 mg/dL, AST 1200 U/L, ALT 1500 U/L. Phân tích kết quả này cho thấy nguyên nhân vàng da có khả năng là:",
+                "answerOptions": [
+                    {"text": "Tắc mật hoàn toàn (Sau gan).", "isCorrect": false, "rationale": "Tắc mật: ALT/AST bình thường hoặc tăng nhẹ."},
+                    {"text": "Tan máu cấp (Trước gan).", "isCorrect": false, "rationale": "Tan máu: Tăng Bilirubin tự do, ALT/AST bình thường."},
+                    {"text": "Tổn thương tế bào gan nặng (Viêm gan cấp).", "isCorrect": true, "rationale": "BTTP tăng cả hai loại (BTTT 50% BTTP), ALT/AST tăng rất cao là dấu hiệu điển hình của tổn thương tế bào gan cấp (Vàng da tại gan)."},
+                    {"text": "Hội chứng Gilbert.", "isCorrect": false, "rationale": "Gilbert: Bilirubin tự do tăng, ALT/AST bình thường."},
+                ]
+            },
+            {
+                "questionNumber": 17,
+                "question": "Trong Viêm gan siêu vi cấp, sự tăng Bilirubin liên hợp trong máu có cơ chế là:",
+                "answerOptions": [
+                    {"text": "Giảm khả năng vận chuyển Bilirubin liên hợp vào ống mật (ứ mật nội gan).", "isCorrect": true, "rationale": "Tổn thương tế bào gan không chỉ giảm liên hợp mà còn gây phù nề, chèn ép vi mao mật, gây ứ Bilirubin liên hợp trong máu (tham khảo Chuyển hóa Hb, trang 13)."},
+                    {"text": "Tăng cường hoạt động enzyme UDP-Glucuronyltransferase.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tăng hấp thu Bilirubin từ ruột.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tăng sự gắn Bilirubin tự do với Albumin.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 18,
+                "question": "Một bệnh nhân Xơ gan có Bilirubin máu tăng, Albumin máu giảm và Thời gian Prothrombin kéo dài. Xét nghiệm nào sau đây cho thấy mức độ **suy chức năng gan** rõ rệt nhất?",
+                "answerOptions": [
+                    {"text": "Bilirubin toàn phần tăng.", "isCorrect": false, "rationale": "Chỉ là hậu quả."},
+                    {"text": "AST và ALT tăng.", "isCorrect": false, "rationale": "Chỉ là tổn thương tế bào."},
+                    {"text": "Albumin máu giảm và Thời gian Prothrombin kéo dài.", "isCorrect": true, "rationale": "Albumin và Yếu tố đông máu được tổng hợp tại gan. Giảm/kéo dài là dấu hiệu của suy chức năng tổng hợp (suy gan), phản ánh tiên lượng kém hơn."},
+                    {"text": "Urobilinogen niệu tăng.", "isCorrect": false, "rationale": "Chỉ là rối loạn thải trừ Urobilinogen."},
+                ]
+            },
+            {
+                "questionNumber": 19,
+                "question": "Trong giai đoạn Xơ Gan mất bù, bệnh nhân có thể bị tăng áp cửa. Sự tăng áp cửa có thể làm tăng Urobilinogen niệu thông qua cơ chế nào?",
+                "answerOptions": [
+                    {"text": "Tăng sản xuất Urobilinogen.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tăng Urobilinogen xuống ruột.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Máu từ ruột (chứa Urobilinogen tái hấp thu) đi tắt qua Gan (Shunt cửa-chủ), làm giảm khả năng gan 'bắt' và thải trừ Urobilinogen.", "isCorrect": true, "rationale": "Shunt cửa-chủ làm Urobilinogen đi thẳng vào tuần hoàn chung và thải ra ngoài qua thận."},
+                    {"text": "Giảm chức năng thận.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 20,
+                "question": "Bệnh nhân Vàng da do tổn thương gan (Viêm gan) có nước tiểu màu sẫm. Chất nào sau đây là nguyên nhân chính gây ra màu sẫm này?",
+                "answerOptions": [
+                    {"text": "Hemoglobin tự do.", "isCorrect": false, "rationale": "Gặp trong tan máu nội mạch."},
+                    {"text": "Urobilin (từ Urobilinogen).", "isCorrect": false, "rationale": "Gây màu vàng nhạt/vàng đậm."},
+                    {"text": "Bilirubin liên hợp (Sắc Tố Mật).", "isCorrect": true, "rationale": "Chỉ Bilirubin liên hợp (tan trong nước) được thải qua thận, tạo màu 'nước tiểu vàng đậm như nước vối' đặc trưng trong vàng da tại gan và sau gan."},
+                    {"text": "Bilirubin tự do.", "isCorrect": false, "rationale": "Không qua thận."},
+                ]
+            },
+            {
+                "questionNumber": 21,
+                "question": "Một bệnh nhân được chẩn đoán là Hội chứng Dubin-Johnson. Điều này nghĩa là bệnh nhân gặp rối loạn chính ở bước nào trong chuyển hóa Bilirubin?",
+                "answerOptions": [
+                    {"text": "Hấp thu Bilirubin tự do vào tế bào gan.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Liên hợp Bilirubin tự do thành Bilirubin liên hợp.", "isCorrect": false, "rationale": "Đó là Gilbert/Crigler-Najjar."},
+                    {"text": "Thải Bilirubin liên hợp từ tế bào gan vào ống mật.", "isCorrect": true, "rationale": "Dubin-Johnson là rối loạn protein vận chuyển (MRP2) Bilirubin liên hợp ra khỏi tế bào gan."},
+                    {"text": "Tái hấp thu Urobilinogen.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 22,
+                "question": "Tổn thương tế bào gan do rượu, thuốc, hoặc virus có thể gây ra Vàng da. Xét nghiệm nào sau đây thường tăng cao nhất, phản ánh đặc trưng tổn thương tế bào?",
+                "answerOptions": [
+                    {"text": "ALP.", "isCorrect": false, "rationale": "ALP phản ánh ứ mật."},
+                    {"text": "GGT.", "isCorrect": false, "rationale": "GGT phản ánh ứ mật/rượu."},
+                    {"text": "AST và ALT.", "isCorrect": true, "rationale": "Transaminase là enzyme nội bào gan, tăng rất cao khi tế bào gan bị phá hủy (tham khảo Chuyển hóa Hb, trang 13)."},
+                    {"text": "Bilirubin tự do.", "isCorrect": false, "rationale": "Phản ánh tan máu/rối loạn liên hợp."},
+                ]
+            },
+            {
+                "questionNumber": 23,
+                "question": "Trong Viêm gan cấp, ngoài tăng Bilirubin, nồng độ Glucose máu có thể giảm. Nguyên nhân nào sau đây hợp lý nhất?",
+                "answerOptions": [
+                    {"text": "Tăng hấp thu Glucose ở ruột.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Gan giảm khả năng Tổng hợp và Dự trữ Glycogen.", "isCorrect": true, "rationale": "Gan là cơ quan chính điều hòa Glucose máu thông qua tổng hợp/thoái hóa Glycogen và tân tạo đường. Tổn thương gan nặng làm suy chức năng này."},
+                    {"text": "Tăng thải Glucose qua thận.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tăng cường hoạt động của tụy.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 24,
+                "question": "Tác dụng phụ gây vàng da của một số loại thuốc là do chúng gây Ứ Mật Nội Gan (Intrahepatic Cholestasis). Đặc điểm xét nghiệm của loại vàng da này là:",
+                "answerOptions": [
+                    {"text": "Bilirubin tự do tăng, ALT/AST tăng rất cao.", "isCorrect": false, "rationale": "Gợi ý viêm gan cấp."},
+                    {"text": "Bilirubin liên hợp tăng, ALT/AST và ALP/GGT tăng nhẹ.", "isCorrect": false, "rationale": "Tăng nhẹ không đặc trưng."},
+                    {"text": "Bilirubin liên hợp tăng là chủ yếu, ALP và GGT tăng cao.", "isCorrect": true, "rationale": "Ứ mật nội gan vẫn là cơ chế tắc nghẽn, tăng BTTT, enzyme ứ mật (ALP, GGT) tăng cao, nhưng AST/ALT có thể tăng nhẹ hơn viêm gan điển hình."},
+                    {"text": "Chỉ Bilirubin tự do tăng.", "isCorrect": false, "rationale": "Đó là rối loạn liên hợp."},
+                ]
+            },
+            {
+                "questionNumber": 25,
+                "question": "Bệnh nhân có Vàng da, BTTP 6.0 mg/dL, BTTT 3.0 mg/dL, ALT 500 U/L, ALP 150 U/L (bình thường < 100). Tỷ lệ ALT/ALP > 3, Tỷ lệ BTTT/BTTP = 50%. Kết luận nào sau đây phù hợp nhất?",
+                "answerOptions": [
+                    {"text": "Vàng da trước gan đơn thuần.", "isCorrect": false, "rationale": "Loại trừ, vì BTTT cao."},
+                    {"text": "Vàng da sau gan đơn thuần.", "isCorrect": false, "rationale": "Loại trừ, vì ALT tăng quá cao."},
+                    {"text": "Vàng da tại gan chiếm ưu thế (tổn thương tế bào gan).", "isCorrect": true, "rationale": "Tăng cả hai loại Bilirubin và tỷ lệ ALT/ALP cao (> 3) cho thấy tổn thương tế bào gan là nguyên nhân chính (tham khảo kiến thức Hóa Sinh Enzyme chẩn đoán)."},
+                    {"text": "Vàng da do tắc mật nội gan.", "isCorrect": false, "rationale": "Loại trừ, vì ALT tăng quá cao (phải là ứ mật)."}
+                ]
+            },
+            {
+                "questionNumber": 26,
+                "question": "Trong giai đoạn đầu của Viêm gan cấp, Urobilinogen niệu thường tăng cao. Điều gì xảy ra khi Viêm gan tiến triển nặng hơn, gây ứ mật nội gan rõ rệt?",
+                "answerOptions": [
+                    {"text": "Urobilinogen niệu tiếp tục tăng cao hơn nữa.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Urobilinogen niệu sẽ giảm dần hoặc trở nên âm tính.", "isCorrect": true, "rationale": "Ứ mật nội gan nặng làm Bilirubin không xuống được ruột, không có Urobilinogen được tạo ra, dẫn đến Urobilinogen niệu giảm."},
+                    {"text": "Urobilinogen sẽ bị thải hết qua phân.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Urobilinogen chuyển thành Bilirubin.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 27,
+                "question": "Tình trạng nào sau đây có thể gây Vàng da do Cơ chế Hỗn hợp (trước gan và tại gan) cùng lúc?",
+                "answerOptions": [
+                    {"text": "Sỏi ống mật chủ.", "isCorrect": false, "rationale": "Chỉ sau gan."},
+                    {"text": "Lupus ban đỏ hệ thống (Gây tan máu và Viêm gan tự miễn).", "isCorrect": true, "rationale": "Tan máu (trước gan) do cơ chế tự miễn và viêm gan (tại gan) do cơ chế tự miễn có thể xảy ra đồng thời (tham khảo kiến thức Bệnh học)."},
+                    {"text": "Ung thư đầu tụy.", "isCorrect": false, "rationale": "Chỉ sau gan."},
+                    {"text": "Hội chứng Gilbert.", "isCorrect": false, "rationale": "Chỉ trước gan."},
+                ]
+            },
+            {
+                "questionNumber": 28,
+                "question": "Đối với bệnh nhân Viêm gan cấp do thuốc (Hepatitis Drug-Induced), cơ chế gây tổn thương tế bào gan chủ yếu là:",
+                "answerOptions": [
+                    {"text": "Ức chế enzyme UDP-Glucuronyltransferase.", "isCorrect": false, "rationale": "Gây rối loạn liên hợp."},
+                    {"text": "Tăng cường thoái hóa Hem.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Các chất chuyển hóa trung gian của thuốc gây độc trực tiếp hoặc tạo phản ứng miễn dịch quá mức tại tế bào gan.", "isCorrect": true, "rationale": "Đây là cơ chế chính gây tổn thương tế bào gan do thuốc (tham khảo kiến thức Dược lý/Bệnh học)."},
+                    {"text": "Ức chế enzyme Heme Oxygenase.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 29,
+                "question": "Trong giai đoạn cấp của Viêm gan, enzyme nào sau đây thường có mức tăng (fold increase) lớn nhất trong máu?",
+                "answerOptions": [
+                    {"text": "ALP.", "isCorrect": false, "rationale": "Thường tăng nhẹ."},
+                    {"text": "GGT.", "isCorrect": false, "rationale": "Thường tăng nhẹ."},
+                    {"text": "ALT.", "isCorrect": true, "rationale": "ALT là enzyme đặc hiệu cho tế bào gan, thường tăng gấp hàng chục đến hàng trăm lần so với giới hạn trên trong viêm gan cấp."},
+                    {"text": "Bilirubin liên hợp.", "isCorrect": false, "rationale": "Là chất, không phải enzyme."},
+                ]
+            },
+            {
+                "questionNumber": 30,
+                "question": "Bệnh nhân có Vàng da, xét nghiệm thấy Bilirubin tự do tăng, Bilirubin liên hợp tăng, ALT/AST tăng cao. Sinh thiết gan cho thấy có sự tích tụ Sắt. Chẩn đoán phân biệt nào nên được xem xét?",
+                "answerOptions": [
+                    {"text": "Hội chứng Gilbert.", "isCorrect": false, "rationale": "Loại trừ vì ALT/AST tăng."},
+                    {"text": "Viêm gan do Hemochromatosis (Thừa Sắt).", "isCorrect": true, "rationale": "Thừa Sắt gây tổn thương tế bào gan và dẫn đến vàng da tại gan (tham khảo kiến thức Bệnh học)."},
+                    {"text": "Tan máu cấp.", "isCorrect": false, "rationale": "Loại trừ vì ALT/AST tăng cao."},
+                    {"text": "U đầu tụy.", "isCorrect": false, "rationale": "Loại trừ vì ALT/AST tăng cao."},
+                ]
+            },
+
+            // --- PHẦN 3: VÀNG DA SAU GAN (Ứ MẬT/TẮC MẬT) - 20 CÂU LÂM SÀNG ---
+            {
+                "questionNumber": 31,
+                "question": "Bệnh nhân nam, 60 tuổi, có Vàng da, Ngứa dữ dội, Phân bạc màu. Xét nghiệm: BTTP 15 mg/dL, BTTT 13 mg/dL, ALT 50 U/L, ALP 450 U/L. Phân tích kết quả này cho thấy nguyên nhân vàng da có khả năng là:",
+                "answerOptions": [
+                    {"text": "Viêm gan cấp.", "isCorrect": false, "rationale": "Loại trừ vì ALT thấp, BTTT/BTTP rất cao."},
+                    {"text": "Tan máu mạn tính.", "isCorrect": false, "rationale": "Loại trừ vì BTTT rất cao."},
+                    {"text": "Tắc mật ngoại gan hoàn toàn (ví dụ: U đầu tụy).", "isCorrect": true, "rationale": "BTTT tăng chủ yếu (BTTT/BTTP > 50%), ALT bình thường, ALP tăng rất cao là dấu hiệu điển hình của Tắc Mật. Phân bạc màu (thiếu Stercobilin) củng cố chẩn đoán tắc mật hoàn toàn."},
+                    {"text": "Hội chứng Dubin-Johnson.", "isCorrect": false, "rationale": "Mức tăng rất cao và ALP tăng gợi ý Tắc Mật ngoại khoa hơn."},
+                ]
+            },
+            {
+                "questionNumber": 32,
+                "question": "Trong trường hợp Tắc Mật hoàn toàn, chất nào sau đây sẽ bị thiếu hụt nghiêm trọng trong phân?",
+                "answerOptions": [
+                    {"text": "Urobilinogen.", "isCorrect": false, "rationale": "Urobilinogen là tiền chất."},
+                    {"text": "Bilirubin tự do.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Stercobilin.", "isCorrect": true, "rationale": "Stercobilin là chất tạo màu nâu cho phân, được hình thành từ Stercobilinogen (sản phẩm của Bilirubin xuống ruột). Tắc mật hoàn toàn gây Phân bạc màu (thiếu Stercobilin)."},
+                    {"text": "Acid Béo.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 33,
+                "question": "Biến chứng nào sau đây thường gặp và có liên quan trực tiếp đến rối loạn chuyển hóa lipid và vitamin tan trong dầu do Tắc Mật kéo dài?",
+                "answerOptions": [
+                    {"text": "Hạ đường huyết.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Rối loạn đông máu và Thiếu Vitamin K.", "isCorrect": true, "rationale": "Acid Mật cần thiết cho hấp thu Vitamin K (tan trong dầu). Tắc mật làm giảm hấp thu K, gây giảm tổng hợp Yếu tố đông máu phụ thuộc K (II, VII, IX, X)."},
+                    {"text": "Thiếu máu tan máu.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tăng cường tổng hợp Albumin.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 34,
+                "question": "Nồng độ Bilirubin trong máu bệnh nhân tắc mật đạt đến mức rất cao (ví dụ: 20 mg/dL). Điều này có thể gây ra Hội chứng nào, phản ánh sự ứ đọng các chất độc tố khác trong máu?",
+                "answerOptions": [
+                    {"text": "Hội chứng Gilbert.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Hội chứng Crigler-Najjar.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Hội chứng Gan-Thận (Hepatorenal Syndrome).", "isCorrect": true, "rationale": "Ứ mật kéo dài và nhiễm khuẩn đường mật có thể gây Suy thận cấp, một phần trong Hội chứng Gan-Thận (tham khảo kiến thức Bệnh học)."},
+                    {"text": "Tan máu cấp.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 35,
+                "question": "Trong chẩn đoán phân biệt Tắc Mật (Sau gan) với Viêm Gan (Tại gan), chỉ số nào sau đây có giá trị phân biệt tốt nhất?",
+                "answerOptions": [
+                    {"text": "Bilirubin toàn phần.", "isCorrect": false, "rationale": "Cả hai đều tăng."},
+                    {"text": "Tỷ lệ tăng ALT/ALP.", "isCorrect": true, "rationale": "Viêm Gan: ALT/ALP tăng rất cao (> 5). Tắc Mật: ALP tăng rất cao, ALT tăng nhẹ (ALT/ALP < 2)."},
+                    {"text": "Urobilinogen niệu.", "isCorrect": false, "rationale": "Cả hai đều có thể âm tính (nếu tắc mật hoàn toàn) hoặc tăng (nếu tắc mật không hoàn toàn/viêm gan nhẹ)."},
+                    {"text": "Nồng độ Haptoglobin.", "isCorrect": false, "rationale": "Haptoglobin chỉ liên quan đến tan máu."},
+                ]
+            },
+            {
+                "questionNumber": 36,
+                "question": "Bệnh nhân có xét nghiệm: Bilirubin niệu (+) và Urobilinogen niệu (-). Kết hợp với triệu chứng ngứa da, chẩn đoán nào nên được ưu tiên?",
+                "answerOptions": [
+                    {"text": "Vàng da do Tan máu.", "isCorrect": false, "rationale": "Tan máu: Bilirubin niệu (-), Urobilinogen niệu (+)."},
+                    {"text": "Vàng da do Viêm gan cấp.", "isCorrect": false, "rationale": "Viêm gan: Urobilinogen niệu (+)."},
+                    {"text": "Vàng da do Tắc mật hoàn toàn.", "isCorrect": true, "rationale": "Bilirubin niệu (+) → Tăng BTTT. Urobilinogen niệu (-) → Không có Bilirubin xuống ruột. Ngứa → Ứ Acid Mật (tham khảo Chuyển hóa Hb, trang 13)."},
+                    {"text": "Hội chứng Gilbert.", "isCorrect": false, "rationale": "Gilbert: Bilirubin niệu (-)."},
+                ]
+            },
+            {
+                "questionNumber": 37,
+                "question": "Tại sao việc tiêm **Vitamin K** lại là biện pháp can thiệp quan trọng trong Tắc Mật kéo dài?",
+                "answerOptions": [
+                    {"text": "Vitamin K giúp giảm Bilirubin máu.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Vitamin K giúp hồi phục tế bào gan bị tổn thương.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Vitamin K cần thiết để tổng hợp các yếu tố đông máu tại gan.", "isCorrect": true, "rationale": "Bổ sung Vitamin K để điều chỉnh rối loạn đông máu do giảm hấp thu Vitamin K tan trong dầu."},
+                    {"text": "Vitamin K giúp giảm ngứa da.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 38,
+                "question": "Trong Tắc Mật, sự tăng Cholesterol và Phospholipid máu là do:",
+                "answerOptions": [
+                    {"text": "Tăng tổng hợp Cholesterol ở gan.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Giảm bài xuất Cholesterol, Phospholipid và Acid Mật ra khỏi cơ thể.", "isCorrect": true, "rationale": "Ứ mật làm ứ đọng các thành phần của mật, bao gồm Cholesterol và Phospholipid, dẫn đến tăng chúng trong máu."},
+                    {"text": "Tăng cường hoạt động của Lipoprotein Lipase.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Giảm tổng hợp Albumin.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 39,
+                "question": "Bệnh nhân có Vàng da do Sỏi ống mật chủ. Nếu sỏi di chuyển và giải phóng tắc nghẽn, sự thay đổi nào sau đây sẽ xảy ra nhanh nhất trên lâm sàng/cận lâm sàng?",
+                "answerOptions": [
+                    {"text": "ALT/AST tăng vọt.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Ngứa giảm và Bilirubin niệu giảm.", "isCorrect": true, "rationale": "Giải phóng tắc nghẽn giúp Bilirubin liên hợp và Acid Mật được thải xuống ruột, làm giảm nhanh nồng độ trong máu và nước tiểu, giảm ngứa."},
+                    {"text": "Haptoglobin giảm.", "isCorrect": false, "rationale": "Không liên quan."},
+                    {"text": "Bilirubin tự do tăng.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 40,
+                "question": "Một người bị U đầu tụy gây Tắc Mật. Khám thấy da vàng, củng mạc vàng, túi mật to, không đau (Dấu hiệu Courvoisier). Dữ liệu cận lâm sàng điển hình nhất là:",
+                "answerOptions": [
+                    {"text": "BTTP tăng, BTTT thấp, ALT/AST rất cao.", "isCorrect": false, "rationale": "Là viêm gan."},
+                    {"text": "BTTP tăng, BTTT thấp, Haptoglobin giảm.", "isCorrect": false, "rationale": "Là tan máu."},
+                    {"text": "BTTP tăng, BTTT rất cao, ALP/GGT rất cao, Urobilinogen niệu âm tính.", "isCorrect": true, "rationale": "Tắc mật hoàn toàn: BTTT tăng chủ yếu, enzyme ứ mật tăng, không có Urobilinogen niệu."},
+                    {"text": "BTTP tăng, BTTT rất cao, ALP/GGT bình thường.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 41,
+                "question": "Việc sử dụng kháng sinh phổ rộng trong Tắc Mật có nguy cơ làm giảm Urobilinogen trong phân/nước tiểu do:",
+                "answerOptions": [
+                    {"text": "Kháng sinh gây tổn thương gan.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Kháng sinh tiêu diệt Vi khuẩn ruột chuyển hóa Bilirubin thành Urobilinogen.", "isCorrect": true, "rationale": "Vi khuẩn ruột chịu trách nhiệm chuyển Bilirubin liên hợp thành Urobilinogen/Stercobilinogen. Kháng sinh phổ rộng có thể làm giảm mạnh số lượng vi khuẩn này."},
+                    {"text": "Kháng sinh làm tăng sự tái hấp thu Urobilinogen.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Kháng sinh làm tăng sự thải Bilirubin.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 42,
+                "question": "Bilirubin liên hợp có thể gắn với Albumin tạo thành **Delta Bilirubin** khi Tắc Mật kéo dài. Đặc điểm của Delta Bilirubin là gì?",
+                "answerOptions": [
+                    {"text": "Là dạng Bilirubin độc thần kinh.", "isCorrect": false, "rationale": "Không độc."},
+                    {"text": "Được thải trừ chậm hơn và tồn tại lâu hơn trong máu sau khi tắc mật đã được giải quyết.", "isCorrect": true, "rationale": "Gắn cộng hóa trị với Albumin nên có chu kỳ bán hủy tương đương Albumin (2-3 tuần), làm vàng da giảm chậm sau điều trị tắc mật."},
+                    {"text": "Chỉ xuất hiện trong vàng da trước gan.", "isCorrect": false, "rationale": "Chỉ xuất hiện trong tắc mật/viêm gan mạn."},
+                    {"text": "Là nguyên nhân chính gây ngứa da.", "isCorrect": false, "rationale": "Acid Mật gây ngứa."},
+                ]
+            },
+            {
+                "questionNumber": 43,
+                "question": "Bệnh nhân bị tắc mật do Sỏi. Nếu sỏi chèn ép chỉ một nhánh ống mật nhỏ trong gan, không phải ống mật chủ. Điều này sẽ dẫn đến:",
+                "answerOptions": [
+                    {"text": "Vàng da tại gan, nhưng ALP/GGT tăng nhẹ.", "isCorrect": false, "rationale": "ALP/GGT tăng mạnh."},
+                    {"text": "Tăng ALP/GGT, nhưng Bilirubin toàn phần có thể không tăng hoặc tăng rất nhẹ.", "isCorrect": true, "rationale": "Tắc nghẽn một phần nhỏ, gan vẫn hoạt động bù trừ tốt, Bilirubin toàn thân có thể chưa tăng rõ, nhưng ALP/GGT (enzyme ứ mật) nhạy cảm và tăng lên."},
+                    {"text": "Chỉ Bilirubin tự do tăng.", "isCorrect": false, "rationale": "Tắc nghẽn gây tăng Bilirubin liên hợp."},
+                    {"text": "Tăng cường hoạt động của lá lách.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 44,
+                "question": "Sự khác biệt rõ rệt nhất giữa Vàng da do Tan máu và Vàng da do Tắc mật trên lâm sàng là:",
+                "answerOptions": [
+                    {"text": "Mức độ vàng da.", "isCorrect": false, "rationale": "Không đặc hiệu."},
+                    {"text": "Sự có mặt của Ngứa da và Phân bạc màu.", "isCorrect": true, "rationale": "Ngứa và Phân bạc màu là dấu hiệu đặc trưng của ứ mật (tắc mật), không xảy ra trong tan máu."},
+                    {"text": "Màu sắc của lưỡi.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Chỉ số Hemoglobin.", "isCorrect": false, "rationale": "Hb có thể giảm trong tan máu, nhưng không đủ để phân biệt."},
+                ]
+            },
+            {
+                "questionNumber": 45,
+                "question": "Trong vàng da do Tắc Mật, xét nghiệm phân có giá trị cao vì nó cho biết:",
+                "answerOptions": [
+                    {"text": "Lượng Bilirubin tự do được hấp thu.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Mức độ ứ đọng Acid Mật.", "isCorrect": false, "rationale": "Acid Mật được xét nghiệm trong máu."},
+                    {"text": "Mức độ Bilirubin liên hợp xuống ruột thông qua sự có mặt của Stercobilin/Stercobilinogen.", "isCorrect": true, "rationale": "Phân bạc màu cho thấy Bilirubin không xuống ruột, củng cố chẩn đoán tắc mật hoàn toàn."},
+                    {"text": "Hoạt tính enzyme Heme Oxygenase.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 46,
+                "question": "Bệnh nhân nam, 70 tuổi, vàng da, sốt cao, rét run, đau bụng hạ sườn phải. Khả năng cao nhất là tình trạng nào dưới đây?",
+                "answerOptions": [
+                    {"text": "Viêm gan do rượu.", "isCorrect": false, "rationale": "Không thường gây sốt cao, rét run."},
+                    {"text": "Tan máu cấp.", "isCorrect": false, "rationale": "Không thường gây đau HSQ."},
+                    {"text": "Viêm đường mật cấp do Tắc Mật (Tam chứng Charcot).", "isCorrect": true, "rationale": "Vàng da, sốt cao, đau bụng hạ sườn phải là tam chứng kinh điển của Viêm Đường Mật Cấp, thường do sỏi hoặc tắc nghẽn."},
+                    {"text": "Hội chứng Gilbert.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 47,
+                "question": "Một bệnh nhân nghi ngờ tắc mật có kết quả xét nghiệm ALP tăng cao (gấp 3 lần bình thường). Để xác định sự tăng này là do Tắc Mật (gan) hay do bệnh lý xương, cần làm thêm xét nghiệm nào?",
+                "answerOptions": [
+                    {"text": "Bilirubin toàn phần.", "isCorrect": false, "rationale": "Không phân biệt được nguồn gốc ALP."},
+                    {"text": "GGT (Gamma-GT).", "isCorrect": true, "rationale": "GGT tăng đồng thời với ALP thường xác nhận nguồn gốc tăng ALP là do gan/đường mật (ứ mật), vì GGT cũng là enzyme màng tế bào ống mật và không tăng trong bệnh lý xương."},
+                    {"text": "Haptoglobin.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Cholesterol.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 48,
+                "question": "Nếu Tắc Mật kéo dài không được điều trị, hậu quả hóa sinh nghiêm trọng nhất trên toàn thân là gì?",
+                "answerOptions": [
+                    {"text": "Tăng cường hoạt động của chuỗi hô hấp.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Suy dinh dưỡng và Loãng xương.", "isCorrect": true, "rationale": "Giảm hấp thu chất béo, Vitamin tan trong dầu (A, D, E, K), gây suy dinh dưỡng và loãng xương (do thiếu Vit D) (tham khảo kiến thức Bệnh học)." },
+                    {"text": "Tăng tổng hợp Glycogen.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Giảm Bilirubin liên hợp.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 49,
+                "question": "Sau khi phẫu thuật loại bỏ sỏi gây Tắc Mật, bệnh nhân vẫn có Vàng da nhẹ kéo dài thêm 2 tuần. Lý do hợp lý nhất là:",
+                "answerOptions": [
+                    {"text": "Sỏi chưa được loại bỏ hết.", "isCorrect": false, "rationale": "Có thể, nhưng không phải lý do hóa sinh."},
+                    {"text": "Sự tồn tại của Delta Bilirubin trong máu.", "isCorrect": true, "rationale": "Delta Bilirubin (BTTT gắn Albumin) có chu kỳ bán hủy dài, nên dù nguyên nhân tắc nghẽn đã được giải quyết, Bilirubin liên hợp đã được loại bỏ, vàng da vẫn giảm chậm do Bilirubin này."},
+                    {"text": "Bilirubin tự do tiếp tục tăng.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Haptoglobin bị phá hủy.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            },
+            {
+                "questionNumber": 50,
+                "question": "Trong trường hợp Vàng da do Tắc Mật, nếu đồng thời thấy AST và ALT tăng RẤT CAO (ví dụ: > 1000 U/L), cần nghi ngờ:",
+                "answerOptions": [
+                    {"text": "Bệnh lý tại xương.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tắc mật đã gây tổn thương tế bào gan thứ phát (Ví dụ: Viêm đường mật hoặc Tắc mật kéo dài gây hoại tử tế bào gan).", "isCorrect": true, "rationale": "Tắc mật điển hình là ALP/GGT tăng. Khi AST/ALT tăng quá cao, chứng tỏ có tổn thương tế bào gan đồng thời do tình trạng ứ mật hoặc viêm nhiễm nặng."},
+                    {"text": "Tan máu cấp.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Hội chứng Gilbert.", "isCorrect": false, "rationale": "Không đúng."},
+                ]
+            }
+        ]
+    };
+
+    const totalQuestions = quizData.questions.length;
+    let userAnswers = new Array(totalQuestions).fill(null);
+
+    const quizFormEl = document.getElementById('quiz-form');
+    const resultsScreenEl = document.getElementById('results-screen');
+    const submitAreaEl = document.getElementById('submit-area');
+    const finalScoreEl = document.getElementById('final-score');
+    const questionCounterEl = document.getElementById('question-counter');
+
+    /**
+     * Hàm sanitizeMath: Sửa lỗi hiển thị ký tự (đã loại bỏ ^ và _)
+     */
+    function sanitizeMath(text) {
+        // Thay thế các thuật ngữ chung để nhất quán
+        let sanitized = text.replace(/Hb/g, 'Hemoglobin (Hb)');
+        sanitized = sanitized.replace(/Fe2+/g, 'Fe²⁺');
+        sanitized = sanitized.replace(/Fe3+/g, 'Fe³⁺');
+        sanitized = sanitized.replace(/O2/g, 'O₂');
+        sanitized = sanitized.replace(/CO2/g, 'CO₂');
+        sanitized = sanitized.replace(/UDP-/g, 'UDP-');
+        sanitized = sanitized.replace(/GGT/g, 'GGT');
+        sanitized = sanitized.replace(/ALP/g, 'ALP');
+        sanitized = sanitized.replace(/AST/g, 'AST');
+        sanitized = sanitized.replace(/ALT/g, 'ALT');
+        sanitized = sanitized.replace(/HbA/g, 'HbA (α₂β₂)');
+        sanitized = sanitized.replace(/HbF/g, 'HbF (α₂γ₂)');
+        sanitized = sanitized.replace(/G6PD/g, 'G6PD');
+        sanitized = sanitized.replace(/BTTP/g, 'Bilirubin toàn phần');
+        sanitized = sanitized.replace(/BTTT/g, 'Bilirubin trực tiếp');
+        
+        // Loại bỏ các ký tự thừa nếu lỡ sót
+        sanitized = sanitized.replace(/\\/g, '');
+        sanitized = sanitized.replace(/\$/g, '');
+        sanitized = sanitized.replace(/{/g, ''); 
+        sanitized = sanitized.replace(/}/g, '');
+        
+        return sanitized;
+    }
+
+    /**
+     * Khởi tạo giao diện bằng cách render tất cả câu hỏi
+     */
+    function renderQuiz() {
+        questionCounterEl.textContent = `✅ ĐÃ TẢI THÀNH CÔNG: ${totalQuestions} CÂU HỎI LÂM SÀNG. Vui lòng kiểm tra.`;
+
+        quizData.questions.forEach((q, qIndex) => {
+            const block = document.createElement('div');
+            block.className = 'question-block';
+            block.id = `q-${qIndex}`;
+
+            // 1. Question Text
+            const questionTextEl = document.createElement('div');
+            questionTextEl.className = 'question-text';
+            // Sử dụng innerHTML để hiển thị ký tự Unicode
+            questionTextEl.innerHTML = `${q.questionNumber}. ${sanitizeMath(q.question)}`;
+            block.appendChild(questionTextEl);
+
+            // 2. Options
+            q.answerOptions.forEach((option, oIndex) => {
+                const optionId = `q${qIndex}-o${oIndex}`;
+                
+                const label = document.createElement('label');
+                label.className = 'option-label';
+                
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = `question-${qIndex}`;
+                input.id = optionId;
+                input.value = oIndex;
+                
+                // Sử dụng sự kiện 'change' trên input để đảm bảo hoạt động
+                input.onchange = (e) => selectOption(qIndex, oIndex, label);
+                
+                label.appendChild(input);
+                
+                // Sử dụng innerHTML cho các ký tự Unicode
+                const optionSpan = document.createElement('span');
+                optionSpan.innerHTML = sanitizeMath(option.text);
+                label.appendChild(optionSpan);
+                
+                block.appendChild(label);
+            });
+
+            // 3. Rationale (Ban đầu ẩn)
+            const rationaleEl = document.createElement('div');
+            rationaleEl.className = 'rationale';
+            rationaleEl.id = `rationale-${qIndex}`;
+            
+            const correctOption = q.answerOptions.find(opt => opt.isCorrect);
+            // Sử dụng innerHTML cho các ký tự Unicode
+            rationaleEl.innerHTML = `<strong>💡 Giải thích:</strong> ${sanitizeMath(correctOption.rationale)}`;
+            block.appendChild(rationaleEl);
+
+            quizFormEl.appendChild(block);
+        });
+    }
+
+    /**
+     * Xử lý khi người dùng chọn một đáp án
+     */
+    function selectOption(qIndex, oIndex, selectedLabel) {
+        // Cập nhật mảng đáp án
+        userAnswers[qIndex] = oIndex;
+
+        // Cập nhật trạng thái "selected" trên UI
+        const questionBlock = document.getElementById(`q-${qIndex}`);
+        questionBlock.querySelectorAll('.option-label').forEach(label => {
+            label.classList.remove('selected');
+        });
+        selectedLabel.classList.add('selected');
+    }
+
+    /**
+     * Chấm điểm và hiển thị kết quả
+     */
+    function submitQuiz() {
+        let correctCount = 0;
+        
+        // 1. Duyệt qua từng câu hỏi để chấm điểm và hiển thị feedback
+        quizData.questions.forEach((q, qIndex) => {
+            const questionBlock = document.getElementById(`q-${qIndex}`);
+            const rationaleEl = document.getElementById(`rationale-${qIndex}`);
+            const optionLabels = questionBlock.querySelectorAll('.option-label');
+            const userChoiceIndex = userAnswers[qIndex];
+            
+            // Xóa trạng thái chọn (selected) cũ
+            questionBlock.querySelectorAll('.option-label').forEach(label => {
+                label.classList.remove('selected');
+            });
+
+            // Ẩn radio button và vô hiệu hóa input
+            questionBlock.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.disabled = true;
+            });
+            
+            let isCorrect = false;
+
+            // Chấm điểm
+            if (userChoiceIndex !== null) {
+                const selectedOption = q.answerOptions[userChoiceIndex];
+                if (selectedOption && selectedOption.isCorrect) {
+                    correctCount++;
+                    isCorrect = true;
+                }
+            }
+
+            // Hiển thị feedback chi tiết và giải thích
+            q.answerOptions.forEach((option, oIndex) => {
+                const label = optionLabels[oIndex];
+
+                if (option.isCorrect) {
+                    label.classList.add('correct'); // Đánh dấu đáp án ĐÚNG (màu xanh lá)
+                } 
+                
+                // Nếu người dùng chọn OIndex và đáp án đó là SAI (hoặc người dùng không chọn đúng)
+                if (oIndex === userChoiceIndex && !option.isCorrect) {
+                    label.classList.add('incorrect-user-choice'); // Đánh dấu đáp án SAI của người dùng (màu đỏ)
+                }
+            });
+            
+            // Hiển thị giải thích
+            rationaleEl.style.display = 'block';
+        });
+
+        // 2. Tính điểm và hiển thị tổng kết
+        const score10Scale = ((correctCount / totalQuestions) * 10).toFixed(2);
+        
+        finalScoreEl.innerHTML = 
+            `<div class="score-box">
+                Số câu đúng: 
+                <span class="score-value">${correctCount} / ${totalQuestions}</span>
+            </div>
+            <div class="score-box score-box-green">
+                Điểm theo thang 10: 
+                <span class="score-value green">${score10Scale}</span>
+            </div>`;
+
+        // 3. Ẩn form và hiển thị kết quả
+        submitAreaEl.style.display = 'none';
+        resultsScreenEl.style.display = 'flex';
+        resultsScreenEl.style.flexDirection = 'column';
+
+        // 4. Cuộn lên đầu trang kết quả
+        resultsScreenEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Khởi động bài quiz
+    function initQuiz() {
+        renderQuiz();
+    }
+
+    window.onload = initQuiz;
+</script>
+
+</body>
+</html>
